@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a2c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="stylesheet" href="./style.css">
+<title>睡眠观察 · 手机体验版</title>
+</head>
+<body>
+<main>
+<header><div class="logo" aria-hidden="true">☾</div><div><strong>睡眠观察</strong><small>SLEEP MONITOR</small></div><span class="badge">网页体验版</span></header>
+<section id="monitor" class="panel">
+<p class="eyebrow">声音检查</p>
+<h1>了解周围的夜间声音</h1>
+<p class="muted">保持页面在前台，观察实时音量和声音峰值。网页不支持可靠的锁屏整夜监测。</p>
+<div class="card">
+<div class="row"><span>麦克风</span><span id="permission" class="pill">等待授权</span></div>
+<div class="row"><span>原始音频</span><span class="accent">不保存、不上传</span></div>
+<div class="row"><span>同床场景</span><label><input id="sharing" type="checkbox"> 有同床者</label></div>
+<p class="muted">同床时无法确认声音来源。请在知情同意后使用麦克风。</p>
+</div>
+<div class="card">
+<div class="row"><span>实时相对音量</span><strong id="level">— dBFS</strong></div>
+<div class="meter"><div id="fill"></div></div>
+<div class="row"><span>经过时间</span><strong id="elapsed">00:00</strong></div>
+<div class="row"><span>声音峰值段</span><strong id="peaks">0</strong></div>
+<p class="muted">峰值仅表示相对音量升高，无法判定鼾声或睡眠阶段。</p>
+<button id="start" class="primary">授权并开始</button>
+<button id="stop" disabled>停止并生成摘要</button>
+<p id="status" role="status" aria-live="polite">准备就绪</p>
+</div>
+<div id="result" class="card" hidden></div>
+</section>
+<section id="history" class="panel" hidden>
+<p class="eyebrow">本机记录</p><h1>检查历史</h1>
+<p class="muted">仅保存统计摘要。数据保存在当前浏览器或主屏幕应用中。</p>
+<div id="entries"></div>
+</section>
+<section id="privacy" class="panel" hidden>
+<p class="eyebrow">隐私设置</p><h1>数据与权限</h1>
+<div class="card"><p>麦克风数据只在设备内存中计算音量。网页不会录制或上传原始音频，也没有云同步。</p>
+<p>检查摘要使用浏览器本地密钥加密保存。清除网站数据或卸载主屏幕应用可能导致记录丢失。</p>
+<button id="clear">删除本机摘要</button><p id="privacyStatus" role="status"></p></div>
+<div class="card"><h2>添加到 iPhone 主屏幕</h2><ol><li>用 Safari 打开此网站。</li><li>点分享按钮。</li><li>选择「添加到主屏幕」。</li></ol></div>
+</section>
+<nav aria-label="页面"><button data-tab="monitor" class="active">监测</button><button data-tab="history">历史</button><button data-tab="privacy">隐私</button></nav>
+<footer>网页体验版 · 非临床诊断</footer>
+</main>
+<script src="./app.js" defer></script>
+</body></html>
